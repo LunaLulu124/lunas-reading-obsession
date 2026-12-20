@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<meta name="description" content="Luna's Reading Obsession, your personal midnight library.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Luna's Reading Obsession</title>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark" aria-hidden="true">☾</div>
+  <div><p class="eyebrow">YOUR MIDNIGHT LIBRARY</p><h1>Luna's Reading Obsession</h1><p class="tagline">A library beneath the moonlight ✦</p></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="discover">Discover</button>
+  <button class="tab" data-tab="shelf">My shelf</button>
+  <button class="tab" data-tab="profile">Profile</button>
+</nav>
+<main>
+<section id="home" class="page active">
+  <article class="hero panel">
+    <p class="eyebrow silver">WELCOME, READER</p>
+    <h2>Your next fictional obsession<br>is waiting.</h2>
+    <p>Keep your favourite stories close, track your reading, and collect new discoveries.</p>
+    <button class="primary" data-jump="discover">Explore the shelves ↗</button>
+  </article>
+  <div class="stats">
+    <article class="panel stat"><span>📚</span><strong id="totalCount">0</strong><small>Books on your shelf</small></article>
+    <article class="panel stat"><span>🌙</span><strong id="finishedCount">0</strong><small>Stories finished</small></article>
+  </div>
+  <article class="panel">
+    <p class="eyebrow silver">YOUR READING TASTES</p>
+    <div class="chips"><span>Dark romance</span><span>Enemies-to-lovers</span><span>Billionaire romance</span><span>Found family</span><span>Emotional</span><span>Funny</span><span>Plot twists</span></div>
+  </article>
+  <article class="panel ritual"><span class="moon">✦</span><div><h3>Sunday book ritual</h3><p>Three fresh recommendations, with spoiler-free notes and free reading links. Add each pick to your shelf to keep track.</p></div></article>
+</section>
+
+<section id="discover" class="page">
+  <div class="section-head"><p class="eyebrow silver">FIND YOUR NEXT READ</p><h2>Discover</h2></div>
+  <article class="panel">
+    <label for="search">Search your shelf</label><input id="search" type="search" placeholder="Search title, author or trope">
+    <p class="muted">For live Wattpad discovery, search stories on <a href="https://www.wattpad.com/" target="_blank" rel="noopener">Wattpad ↗</a>. Check whether every chapter is free before starting.</p>
+  </article>
+  <div class="section-head"><h3>Book collection</h3><span class="muted" id="resultCount"></span></div>
+  <div id="discoverList" class="book-list"></div>
+  <article class="panel add-panel">
+    <h3>Add a discovery</h3>
+    <p class="muted">Save a book you find, including its reading link.</p>
+    <form id="addForm">
+      <label for="title">Book title *</label><input id="title" required maxlength="120" placeholder="Book title">
+      <label for="author">Author</label><input id="author" maxlength="100" placeholder="Author name">
+      <label for="platform">Reading platform</label><input id="platform" maxlength="80" placeholder="e.g. Wattpad">
+      <label for="url">Reading link</label><input id="url" type="url" placeholder="https://...">
+      <label for="trope">Tropes / genre</label><input id="trope" maxlength="160" placeholder="Enemies-to-lovers, found family...">
+      <label for="description">Spoiler-free note</label><textarea id="description" maxlength="500" rows="3" placeholder="What is it about?"></textarea>
+      <button class="primary" type="submit">＋ Add to my shelf</button>
+    </form>
+  </article>
+</section>
+
+<section id="shelf" class="page">
+  <div class="section-head"><p class="eyebrow silver">YOUR PERSONAL COLLECTION</p><h2>My shelf</h2></div>
+  <div class="filters">
+    <button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Want to read">Want to read</button><button class="filter" data-filter="Currently reading">Currently reading</button><button class="filter" data-filter="Finished">Finished</button>
+  </div>
+  <div id="shelfList" class="book-list"></div>
+</section>
+
+<section id="profile" class="page">
+  <div class="section-head"><p class="eyebrow silver">THE READER BEHIND THE STORIES</p><h2>Reader profile</h2></div>
+  <article class="panel profile-card"><div class="bigmoon">☾</div><h3>Luna</h3><p class="muted">Keeper of the midnight library</p></article>
+  <article class="panel"><h3>Reading preferences</h3><p>Dark romance, enemies-to-lovers, billionaire romance, found family. Emotional, funny, dark, surprising, with a mixture of light and intensity.</p><p class="muted">Favourite platform: Wattpad · Favourite ending: Surprise me.</p></article>
+  <article class="panel"><h3>Already read</h3><p>Constantino</p><p class="muted">This title is excluded from your personal recommendation list.</p></article>
+  <article class="panel"><h3>Backup & privacy</h3><p>Your bookshelf is currently saved on this device using browser storage. Online backup is not connected yet. It needs a secure cloud service and setup before it can sync across devices.</p><button class="secondary" id="exportBtn">Export my library backup</button> <label class="file-label" for="importFile">Import a backup</label><input id="importFile" type="file" accept="application/json" hidden></article>
+</section>
+</main>
+<footer>✦ Made for the love of stories ✦</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

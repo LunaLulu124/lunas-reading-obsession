@@ -1,0 +1,17 @@
+{
+  "name": "Luna's Reading Obsession",
+  "short_name": "Luna Reads",
+  "description": "Your personal midnight library",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#100f18",
+  "theme_color": "#11101a",
+  "icons": [
+    {
+      "src": "moon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
